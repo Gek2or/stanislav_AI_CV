@@ -1,50 +1,31 @@
-# Stanislav Kosytskyy — product-minded developer
+# Stanislav Kosytskyy — Portfolio
 
-**[Open the live portfolio](https://gek2or.github.io/stanislav_AI_CV/)**
+**[Live Portfolio](https://gek2or.github.io/stanislav_AI_CV/)** · **[GitHub](https://github.com/Gek2or)**
 
-A customer-focused React/Vite portfolio for junior frontend, product software and automation roles in Finland.
+A Nordic digital-agency style React/Vite portfolio presenting verified frontend, full-stack, offline-first product, 3D WebGL2, and business automation engineering work in **Finnish**, **English**, **Ukrainian**, and **Russian**.
 
-I build web interfaces and service prototypes around real business workflows. My strongest perspective comes from working directly with customers and operations: I notice where people get confused, where teams repeat the same work, and where a small piece of software could make the next step clearer.
+## Selected Case Studies
 
-## Focus
+1. **SUOJA** *(private repository — University of Helsinki / Helsinki Incubators environment)* — Offline-first civilian emergency preparedness PoC (PWA + Android WebView, deterministic local preparedness engine, AES-256-GCM Web Crypto vault).
+2. **SUOJA Hub** *(private repository)* — Internal Next.js 16 + PostgreSQL (Neon) / SQLite collaboration portal with RBAC, 5 SQL migrations, invite tokens, review workflows, and audit logs.
+3. **[Muuttobotti](https://github.com/Gek2or/muuttobotti-finland)** — Multilingual commercial moving platform (Next.js, TypeScript, Drizzle ORM, Cloudflare Workers/D1, deterministic pricing, bounded OpenAI Responses inventory parser, 28 passing API tests).
+4. **[ARKI](https://github.com/Gek2or/ARKI)** — Nordic 2.0 Result Hub concept unifying weekly meals, smart shopping baskets, promotions, and trip cost recalculation.
+5. **[Tuuma Next](https://github.com/Gek2or/tuuma-next-concept)** · **[Live Demo](https://tuuma-next-concept.stasgek.chatgpt.site/)** — Millimeter-scale Finnish-first housing showcase driving 2D A3 plans, 3D cutaways, and viewport-gated Three.js/WebGL2 interior tours.
 
-- React, JavaScript, TypeScript, and Vite
-- responsive product interfaces and customer journeys
-- pricing, booking, planning and workflow automation
-- Python, APIs, Git, and CI/CD as developing areas
-- applied AI when it solves a clear customer or team problem
+## Engineering & Performance Choices
 
-## Portfolio evidence
+- **Self-hosted typography:** `@fontsource-variable/manrope`, `@fontsource-variable/inter`, and `@fontsource/ibm-plex-mono` (no third-party font blocking).
+- **Performance-gated 3D:** Three.js `SpatialCanvas` dynamically imports on desktop (`>= 768px`) during browser idle time, pauses via `IntersectionObserver`, and respects `prefers-reduced-motion`.
+- **GSAP ScrollTrigger:** Understated motion wrapped in `gsap.matchMedia()` for reduced-motion accessibility.
+- **ATS-friendly CVs:** Downloadable Finnish and English CVs in `public/`.
 
-- **[Muuttobotti](https://github.com/Gek2or/muuttobotti-finland)** · [live service](https://muuttobotti.fi/) — a multilingual moving-service product shaped by real customer questions and operational constraints.
-- **[ARKI](https://github.com/Gek2or/ARKI)** — a Nordic weekly-planning result hub connecting meals, shopping baskets, promotions, package sizes and travel cost.
-- **[ASCII//RAIN](https://github.com/Gek2or/ascii-rain)** · [play in browser](https://gek2or.github.io/ascii-rain/) — a Godot action game with a published Web build.
-- **[Donetsk 2013](https://github.com/Gek2or/donetsk-2013)** — a reference-driven 3D environment study using Blender and Unity.
-
-## Product principles
-
-- Start with the customer's confusion, not the technology.
-- Make the next step and the price easy to understand.
-- Automate repeated work without hiding important decisions.
-- Keep demos safe, transparent, and honest about what is simulated.
-- Ship small changes that can be reviewed and improved.
-
-## Run locally
+## Local Development & Build
 
 ```bash
 npm install
 npm run dev
-```
-
-Production build:
-
-```bash
 npm run build
 npm run preview
 ```
 
-The GitHub Pages workflow builds and publishes `dist/` after pushes to `main`.
-
-## Contact
-
-I am looking for a junior frontend or software developer role in Finland. I bring practical customer and business experience, working web projects, and a strong interest in turning real workflow problems into useful software.
+Pushing to `main` builds and deploys `dist/` via `.github/workflows/deploy.yml`.
