@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gek2or.github.io/stanislav_AI_CV/sitemap.xml

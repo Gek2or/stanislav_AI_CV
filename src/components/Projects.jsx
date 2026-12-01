@@ -1,80 +1,202 @@
-import { ArrowUpRight } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowUpRight, FileText, Lock } from 'lucide-react'
+import ProjectVisual from './ProjectVisual'
+import CaseStudyModal from './CaseStudyModal'
 
-const projectCopy = {
-  en: {
-    overline: 'SELECTED WORK',
-    title: 'Real work first. Tools second.',
-    intro: 'I build from problems I have actually had to understand: customer requests, pricing, planning, logistics and the small moments where a process starts wasting someone\'s time.',
-    featuredLabel: 'LIVE PRODUCT',
-    featuredTitle: 'Muuttobotti / Autochemix Oy',
-    featuredText: 'A multilingual moving-service product with a deterministic calculator, booking flow and bounded AI inventory assistant. The price remains explainable and uncertain items stay visible for a human decision.',
-    featuredLink: 'Open live service',
-    cards: [
-      ['ARKI', 'PRODUCT CONCEPT', 'A Nordic weekly-planning result hub connecting meals, shopping baskets, promotions, package sizes and the real cost of a trip.', 'https://github.com/Gek2or/ARKI'],
-      ['ASCII//RAIN', 'GODOT / WEB', 'A Godot 4.7 action game with a readable ASCII city, combat, progression, sound and a published browser build.', 'https://gek2or.github.io/ascii-rain/'],
-      ['Donetsk 2013', 'BLENDER / UNITY', 'A reference-driven 3D environment study combining historical research, Blender assets and Unity scene work.', 'https://github.com/Gek2or/donetsk-2013'],
-    ],
-    note: 'The common thread is simple: make the next decision clearer, then make the system behave the same way every time.',
-  },
-  fi: {
-    overline: 'VALITUT TYÖT',
-    title: 'Ensin todellinen työ. Sitten työkalut.',
-    intro: 'Rakennan ongelmista, joita olen joutunut itse ymmärtämään: asiakaspyynnöistä, hinnoittelusta, suunnittelusta, logistiikasta ja niistä pienistä hetkistä, joissa prosessi alkaa tuhlata jonkun aikaa.',
-    featuredLabel: 'LIVE-PALVELU',
-    featuredTitle: 'Muuttobotti / Autochemix Oy',
-    featuredText: 'Monikielinen muuttopalvelun tuote, jossa on selitettävä laskuri, varausprosessi ja rajattu AI-avusteinen inventaario. Hinta pysyy ymmärrettävänä ja epävarmat kohteet jäävät ihmisen tarkistettaviksi.',
-    featuredLink: 'Avaa live-palvelu',
-    cards: [
-      ['ARKI', 'TUOTEKONSEPTI', 'Nordic-viikkosuunnittelun tulosnäkymä, joka yhdistää ateriat, ostoskorit, tarjoukset, pakkauskoot ja matkan todellisen hinnan.', 'https://github.com/Gek2or/ARKI'],
-      ['ASCII//RAIN', 'GODOT / WEB', 'Godot 4.7 -toimintapeli, jossa on luettava ASCII-kaupunki, taistelu, eteneminen, äänet ja julkaistu selainversio.', 'https://gek2or.github.io/ascii-rain/'],
-      ['Donetsk 2013', 'BLENDER / UNITY', 'Lähteisiin perustuva 3D-ympäristötutkimus, jossa yhdistyvät historiallinen aineisto, Blender-assetit ja Unity-kohtaus.', 'https://github.com/Gek2or/donetsk-2013'],
-    ],
-    note: 'Yhteinen ajatus on yksinkertainen: tee seuraavasta päätöksestä selkeämpi ja järjestelmästä joka kerta samanlainen.',
-  },
-}
+export default function Projects({ t }) {
+  const { projectsSection } = t
+  const { labels, filters, caseStudies, experiments } = projectsSection
+  const [activeFilter, setActiveFilter] = useState('all')
+  const [selectedId, setSelectedId] = useState(null)
 
-export default function Projects({ t, lang = 'fi' }) {
-  const copy = projectCopy[lang] || projectCopy.en
+  const visibleCases =
+    activeFilter === 'all'
+      ? caseStudies
+      : caseStudies.filter((c) => c.category === activeFilter)
+
+  const selectedProject = caseStudies.find((c) => c.id === selectedId) || null
+  const base = import.meta.env.BASE_URL
+
+  const filterButtons = [
+    ['all', filters.all],
+    ['fullstack', filters.fullstack],
+    ['product', filters.product],
+    ['creative', filters.creative],
+  ]
 
   return (
-    <section className="humanWork sectionShell" id="work">
-      <div className="humanSectionHeading">
-        <div>
-          <p className="humanSectionNumber">01</p>
-          <p className="humanEyebrow">{copy.overline}</p>
-          <h2>{copy.title}</h2>
+    <section className="sectionBlock" id="projects">
+      <div className="container">
+        <div className="sectionHeader">
+          <div>
+            <div className="sectionMetaRow">
+              <span className="sectionNum">{projectsSection.number}</span>
+              <p className="eyebrow">{projectsSection.eyebrow}</p>
+            </div>
+            <h2>{projectsSection.title}</h2>
+          </div>
+          <p className="sectionIntro">{projectsSection.intro}</p>
         </div>
-        <p>{copy.intro}</p>
+
+        <div className="filterRow" role="group" aria-label={projectsSection.eyebrow}>
+          {filterButtons.map(([id, text]) => (
+            <button
+              key={id}
+              type="button"
+              className={`filterBtn ${activeFilter === id ? 'active' : ''}`}
+              aria-pressed={activeFilter === id}
+              onClick={() => setActiveFilter(id)}
+            >
+              {text}
+            </button>
+          ))}
+        </div>
+
+        <div className="caseStudiesStack">
+          {visibleCases.map((project) => (
+            <article
+              key={project.id}
+              className={`caseCard revealCard ${project.featured ? 'caseCard--lead' : ''}`}
+            >
+              <div className="caseContent">
+                <div className="caseTopMeta">
+                  <span className="caseIndex">{project.index}</span>
+                  <span
+                    className={`statusBadge ${
+                      project.links.length === 0 ? 'statusBadge--warm' : ''
+                    }`}
+                  >
+                    {project.status}
+                  </span>
+                </div>
+
+                <p className="caseSubtitle">{project.subtitle}</p>
+                <h3>{project.title}</h3>
+                <p className="caseSummary">{project.summary}</p>
+
+                <div className="caseDetailPair">
+                  <div className="caseDetailItem">
+                    <strong>{labels.contribution}</strong>
+                    <p>{project.contribution}</p>
+                  </div>
+                  <div className="caseDetailItem">
+                    <strong>{labels.results}</strong>
+                    <p>{project.results}</p>
+                  </div>
+                </div>
+
+                <div className="techTags">
+                  {project.technologies.map((tech) => (
+                    <span className="techTag" key={tech}>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="caseActions">
+                  <button
+                    type="button"
+                    className="caseInspectBtn"
+                    onClick={() => setSelectedId(project.id)}
+                  >
+                    <FileText size={15} aria-hidden="true" />
+                    <span>{labels.inspect}</span>
+                  </button>
+
+                  {project.links.length > 0 ? (
+                    project.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="caseActionLink"
+                      >
+                        <span>{link.label}</span>
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    ))
+                  ) : (
+                    <span className="privateBadgeText">
+                      <Lock size={14} aria-hidden="true" />
+                      <span>{labels.privateRepo}</span>
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <ProjectVisual project={project} schematicBadge={labels.schematicBadge} />
+            </article>
+          ))}
+        </div>
+
+        <div className="experimentsBlock">
+          <div className="experimentsHeader">
+            <p className="eyebrow">{experiments.eyebrow}</p>
+            <h3>{experiments.title}</h3>
+            <p>{experiments.intro}</p>
+          </div>
+
+          <div className="experimentsGrid">
+            {experiments.items.map((item) => (
+              <article key={item.id} className="experimentCard revealCard">
+                <div className="expTop">
+                  <span className="expTag">{item.tag}</span>
+                  <span className="statusBadge">{item.status}</span>
+                </div>
+
+                {item.image && (
+                  <div className="expThumb">
+                    <img
+                      src={`${base}${item.image}`}
+                      alt={item.imageAlt}
+                      width={item.imageWidth}
+                      height={item.imageHeight}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                )}
+
+                <h4>{item.title}</h4>
+                <p>{item.summary}</p>
+                <p className="expContrib">{item.contribution}</p>
+
+                <div className="techTags" style={{ marginBottom: 4 }}>
+                  {item.technologies.map((tech) => (
+                    <span className="techTag" key={tech}>
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {item.links.length > 0 && (
+                  <div className="caseActions" style={{ marginTop: 'auto' }}>
+                    {item.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="caseActionLink"
+                      >
+                        <span>{link.label}</span>
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <article className="humanFeaturedProject">
-        <div className="humanFeaturedCopy">
-          <span className="humanCardLabel">{copy.featuredLabel}</span>
-          <h3>{copy.featuredTitle}</h3>
-          <p>{copy.featuredText}</p>
-          <div className="humanTagRow"><span>customer workflow</span><span>pricing logic</span><span>React / TypeScript</span></div>
-          <a href="https://muuttobotti.fi/" target="_blank" rel="noreferrer" className="humanInlineLink">{copy.featuredLink}<ArrowUpRight size={16} /></a>
-        </div>
-        <div className="humanFeaturedAside">
-          <span>01 / 04</span>
-          <strong>Request → offer → price → delivery</strong>
-          <p>Software follows the operation. The operation stays visible.</p>
-        </div>
-      </article>
-
-      <div className="humanProjectGrid">
-        {copy.cards.map(([title, label, text, href], index) => (
-          <a className="humanProjectCard" key={title} href={href} target="_blank" rel="noreferrer">
-            <div className="humanCardTop"><span>0{index + 2}</span><ArrowUpRight size={17} /></div>
-            <span className="humanCardLabel">{label}</span>
-            <h3>{title}</h3>
-            <p>{text}</p>
-            <span className="humanCardLink">Open project</span>
-          </a>
-        ))}
-      </div>
-
-      <p className="humanWorkNote">{copy.note}</p>
+      <CaseStudyModal
+        project={selectedProject}
+        labels={labels}
+        onClose={() => setSelectedId(null)}
+      />
     </section>
   )
 }

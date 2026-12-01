@@ -1,74 +1,70 @@
 import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react'
+import { sharedProfile } from '../data/content'
+import SpatialCanvas from './SpatialCanvas'
 
-const details = {
-  en: {
-    intro: "I'm Stanislav.",
-    kicker: 'PRODUCT / FRONTEND / AUTOMATION',
-    downloadCV: 'Download CV',
-    proof: [
-      ['Real context', 'Moving operations', 'Customer requests, pricing, logistics and delivery'],
-      ['Building now', 'React + TypeScript', 'Clear interfaces for work that cannot stay in a spreadsheet'],
-      ['My advantage', 'Customer intuition', 'I notice friction because I have to deal with it too'],
-    ],
-    timeline: [['2020', 'Taitotalo', 'Software development studies'], ['2022', 'Projects', 'Web, automation and game projects'], ['NOW', 'Finland', 'Business work becoming software']],
-  },
-  fi: {
-    intro: 'Olen Stanislav.',
-    kicker: 'TUOTE / FRONTEND / AUTOMAATIO',
-    downloadCV: 'Lataa CV',
-    proof: [
-      ['Todellinen konteksti', 'Muuttopalvelu', 'Asiakaspyynnöt, hinnat, logistiikka ja toimitus'],
-      ['Rakennan nyt', 'React + TypeScript', 'Selkeitä käyttöliittymiä työhön, joka ei voi jäädä taulukkoon'],
-      ['Vahvuuteni', 'Asiakasvaisto', 'Huomaan kitkan, koska joudun käsittelemään sitä itsekin'],
-    ],
-    timeline: [['2020', 'Taitotalo', 'Ohjelmistokehityksen opinnot'], ['2022', 'Projektit', 'Web-, automaatio- ja peliprojektit'], ['NYT', 'Suomi', 'Liiketoiminta muuttuu ohjelmistoksi']],
-  },
-}
-
-export default function Hero({ t, lang = 'fi' }) {
-  const text = details[lang] || details.en
-  const cvUrl = `${import.meta.env.BASE_URL}Stanislav_Kosytskyy_CV_Bitonet.pdf`
+export default function Hero({ t }) {
+  const { hero } = t
+  const base = import.meta.env.BASE_URL
+  const cvFiUrl = `${base}${sharedProfile.cvFiles.fi}`
+  const cvEnUrl = `${base}${sharedProfile.cvFiles.en}`
 
   return (
-    <section className="humanHero sectionShell" id="top">
-      <div className="humanHeroMeta">
-        <span>{t.target}</span>
-        <span>Available in Finland</span>
-      </div>
-
-      <div className="humanHeroGrid">
-        <div className="humanHeroCopy">
-          <p className="humanEyebrow">{text.kicker}</p>
-          <p className="humanIntro">{text.intro}</p>
-          <h1>{t.hero}</h1>
-          <p className="humanHeroLead">{t.heroSecondary}</p>
-          <div className="humanActions">
-            <a href="#work" className="humanPrimaryButton">{t.ctaPrimary}<ArrowDownRight size={17} /></a>
-            <a href="#contact" className="humanTextLink">{t.ctaSecondary}<ArrowUpRight size={16} /></a>
-            <a href={cvUrl} download="Stanislav_Kosytskyy_CV.pdf" className="humanTextLink">{text.downloadCV}<Download size={15} /></a>
-          </div>
+    <section className="heroSection" id="top">
+      <div className="container">
+        <div className="availabilityBar">
+          <span className="availabilityDot" aria-hidden="true" />
+          <span>{hero.availability}</span>
         </div>
 
-        <aside className="humanProof" aria-label="What Stanislav brings">
-          <p className="humanProofLabel">What I bring from practice</p>
-          {text.proof.map(([label, title, detail]) => (
-            <article key={label}>
-              <span>{label}</span>
-              <strong>{title}</strong>
-              <p>{detail}</p>
-            </article>
-          ))}
-        </aside>
-      </div>
+        <div className="heroGrid">
+          <div className="heroCopy">
+            <p className="eyebrow">{hero.eyebrow}</p>
+            <p className="heroName">{hero.greeting}</p>
+            <h1>{hero.headline}</h1>
+            <p className="heroLead">{hero.lead}</p>
 
-      <div className="humanTimeline" aria-label="Professional direction">
-        {text.timeline.map(([year, title, detail], index) => (
-          <article key={`${year}-${title}`}>
-            <span>0{index + 1}</span>
-            <strong>{year}</strong>
-            <div><b>{title}</b><small>{detail}</small></div>
-          </article>
-        ))}
+            <div className="heroActions">
+              <a href="#projects" className="btnPrimary">
+                <span>{hero.ctaPrimary}</span>
+                <ArrowDownRight size={17} aria-hidden="true" />
+              </a>
+              <a href="#contact" className="btnSecondary">
+                <span>{hero.ctaSecondary}</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="heroCvRow">
+              <a href={cvFiUrl} download={sharedProfile.cvFiles.fi} className="btnGhost">
+                <Download size={15} aria-hidden="true" />
+                <span>{hero.cvFiLabel}</span>
+              </a>
+              <a href={cvEnUrl} download={sharedProfile.cvFiles.en} className="btnGhost">
+                <Download size={15} aria-hidden="true" />
+                <span>{hero.cvEnLabel}</span>
+              </a>
+            </div>
+          </div>
+
+          <aside className="heroVisualPanel">
+            <SpatialCanvas
+              label={hero.panelLabel}
+              title={hero.panelTitle}
+              togglePauseText={hero.panelTogglePause}
+              togglePlayText={hero.panelTogglePlay}
+              fallbackHint={hero.panelFallbackHint}
+            />
+            <div className="heroHighlights">
+              {hero.highlights.map(([kicker, title, detail]) => (
+                <article key={kicker} className="highlightItem">
+                  <span>{kicker}</span>
+                  <strong>{title}</strong>
+                  <p>{detail}</p>
+                </article>
+              ))}
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   )
